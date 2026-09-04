@@ -1,0 +1,328 @@
+HTML_Painel_Geral_GRC = 
+VAR DataAtualizacao = "30/06/2026 - 08:42"
+VAR DataCorte = "30/06/2026"
+VAR FinDesenq = "8"
+VAR PlanVencidos = "7"
+VAR PlanAVencer = "88"
+VAR PlanTotal = "95"
+VAR CI_F_CI = "69"
+VAR CI_F_AudPetro = "11"
+VAR CI_F_AudInd = "11"
+VAR CI_F_CF = "4"
+VAR CI_D_DIFT = "70"
+VAR CI_D_PRES = "9"
+VAR CI_D_DISE = "7"
+VAR CI_D_DINV = "7"
+VAR CI_D_CD = "2"
+VAR CPDDVenc = "0"
+VAR CPCOAF = "0"
+VAR CPReput = "0"
+VAR CPDONaoDiv = "0"
+VAR GPNoPrazo = "98"
+VAR GPForaPrazo = "9"
+VAR GPTotal = "518"
+VAR GPTipoInstr = "243"
+VAR GPTipoProc = "89"
+VAR GPTipoProce = "86"
+VAR GPTipoDocOrg = "41"
+VAR GPTipoNorma = "32"
+VAR GPTipoPolit = "27"
+VAR GPFpInstr = "2"
+VAR GPFpProc = "1"
+VAR GPFpProce = "0"
+VAR GPFpDocOrg = "0"
+VAR GPFpNorma = "2"
+VAR GPFpPolit = "4"
+VAR PPPentest = "20"
+VAR PPMidia = "0"
+VAR PPIncidentes = "6"
+VAR PPPosInc = "35"
+VAR PPPriv = "9"
+VAR PPIA = "3"
+
+RETURN
+"<div class='grc-page'>
+<style>
+* { box-sizing:border-box; }
+html,body { margin:0; padding:0; height:100%; width:100%; overflow:hidden; }
+.grc-page { position:fixed; inset:0; width:100%; height:100%; display:flex; flex-direction:column;
+  font-family:'Segoe UI',Arial,sans-serif; background:#fbfaf8; color:#1d2939; overflow:hidden; }
+
+.content { flex:1 1 auto; min-height:0; padding:10px 22px 12px; display:flex; flex-direction:column; gap:8px; }
+
+.executive-alert { flex:0 0 auto; border:1px solid #e8c5c5; border-left:4px solid #B94A48; background:#FBEAEA;
+  display:grid; grid-template-columns:34px 1fr; align-items:center; gap:14px; padding:9px 18px; border-radius:7px; }
+.alert-icon { width:30px; height:30px; border-radius:50%; background:#B94A48; color:#fff; display:grid; place-items:center; }
+.alert-icon svg { width:15px; height:15px; }
+.alert-title { font-size:12px; font-weight:900; color:#002E56; letter-spacing:1.2px; }
+.alert-text { margin-top:2px; color:#1d2939; font-size:16px; font-weight:600; line-height:1.25; }
+.alert-text b { color:#B94A48; font-weight:800; }
+
+.ger-grid { flex:1 1 auto; min-height:0; display:grid; grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:1fr 1fr; gap:10px; }
+.ger-box { background:#fff; border:1px solid #e2e0d8; border-top:4px solid #cbd2d8; border-radius:8px;
+  padding:11px 15px; display:flex; flex-direction:column; min-height:0; overflow:hidden; position:relative; }
+.ger-box.crit { border-top-color:#B94A48; }
+.ger-box.warn { border-top-color:#DE8E28; }
+.ger-box.ok   { border-top-color:#17847B; }
+
+.ger-title-text { flex:1; }
+.ger-header-spacer { flex:0 0 auto; height:52px; }
+
+.ger-metrics { display:flex; flex-direction:column; gap:4px; }
+.ger-metrics.fill { flex:1 1 auto; justify-content:space-evenly; }
+.ger-metric { display:grid; grid-template-columns:48px 1fr; gap:9px; align-items:center; }
+.ger-metric-num { font-size:22px; font-weight:900; line-height:1; letter-spacing:-0.6px; text-align:right; }
+.ger-metric-num.crit{color:#B94A48;} .ger-metric-num.warn{color:#A8651A;}
+.ger-metric-num.ok{color:#0E5F58;} .ger-metric-num.neutral{color:#002E56;}
+.ger-metric-text { font-size:15px; color:#475569; font-weight:700; line-height:1.2; }
+
+.ger-hero { display:flex; align-items:baseline; gap:9px; margin-bottom:9px; padding-bottom:9px; border-bottom:1px solid #ebe7dd; }
+.ger-hero-num { font-size:34px; font-weight:900; line-height:1; letter-spacing:-1.2px; }
+.ger-hero-num.crit{color:#B94A48;} .ger-hero-text { font-size:15px; color:#475569; font-weight:700; line-height:1.2; }
+
+.farol-strip { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; flex:1 1 auto; }
+.farol-grid2 { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:6px; flex:1 1 auto; }
+.farol-cell { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  padding:5px 4px; border:1px solid #ebe7dd; border-radius:6px; text-align:center; }
+.farol-cell-name { font-size:12.5px; color:#002E56; font-weight:800; line-height:1.15; }
+.farol { display:flex; gap:3px; background:#1f2937; border-radius:999px; padding:4px 7px; }
+.farol-light { width:9px; height:9px; border-radius:50%; background:#374151; }
+.farol-light.on-red{background:#B94A48;} .farol-light.on-orange{background:#DE8E28;} .farol-light.on-green{background:#17847B;}
+.farol-pct { font-size:17px; font-weight:900; line-height:1; }
+.farol-pct.red{color:#B94A48;} .farol-pct.orange{color:#A8651A;} .farol-pct.green{color:#0E5F58;}
+.farol-grid2 .farol-cell-name { font-size:13px; }
+.farol-grid2 .farol-light { width:8px; height:8px; }
+.farol-grid2 .farol-pct { font-size:17px; }
+.farol-strip .farol-cell-name { font-size:13.5px; font-weight:900; }
+.farol-strip .farol-light { width:10px; height:10px; }
+.farol-strip .farol-pct { font-size:17px; }
+
+.ger-breakdown-label { font-size:8.5px; color:#94a3b8; font-weight:800; letter-spacing:0.9px; margin-bottom:2px; }
+.ger-pie-wrap { display:flex; align-items:center; gap:8px; flex:1 1 auto; }
+.ger-pie-svg-wrap { position:relative; width:64px; height:64px; flex-shrink:0; }
+.ger-pie-svg { width:64px; height:64px; transform:rotate(-90deg); }
+.ger-pie-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; line-height:1; }
+.ger-pie-center-num { font-size:14px; font-weight:900; color:#002E56; }
+.ger-pie-center-label { font-size:7px; color:#94a3b8; font-weight:900; letter-spacing:0.5px; text-transform:uppercase; margin-top:1px; }
+.ger-pie-legend { display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+.ger-pie-leg-row { display:grid; grid-template-columns:7px 1fr auto; gap:5px; align-items:center; font-size:10px; }
+.ger-pie-leg-dot { width:7px; height:7px; border-radius:2px; flex-shrink:0; }
+.ger-pie-leg-name { color:#475569; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.ger-pie-leg-val { color:#002E56; font-weight:900; font-size:11.5px; }
+
+.ci-toggle { display:inline-flex; align-items:center; background:#1f2937; border-radius:5px; padding:2px; }
+.ci-toggle-opt { font-size:9.5px; font-weight:900; letter-spacing:0.5px; padding:4px 9px; border-radius:4px; color:#cbd5e0; text-transform:uppercase; cursor:pointer; user-select:none; }
+.ci-radio { position:absolute; opacity:0; pointer-events:none; }
+.ci-toggle-wrap { display:flex; justify-content:flex-end; margin-bottom:4px; }
+#ci-fonte:checked ~ .ci-toggle-wrap .ci-toggle .tb-fonte { background:#fff; color:#1f2937; }
+#ci-dir:checked ~ .ci-toggle-wrap .ci-toggle .tb-dir { background:#fff; color:#1f2937; }
+.ci-view.ci-view-dir { display:none; }
+#ci-dir:checked ~ .ci-view.ci-view-fonte { display:none; }
+#ci-dir:checked ~ .ci-view.ci-view-dir { display:block; }
+
+.gp-content { display:grid; grid-template-columns:auto 1fr; gap:12px; align-items:center; flex:1 1 auto; }
+.gp-donut-wrap { position:relative; width:96px; height:96px; }
+.gp-donut-svg { width:96px; height:96px; transform:rotate(-90deg); }
+.gp-donut-center { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; line-height:1; }
+.gp-donut-num { font-size:22px; font-weight:900; color:#0E5F58; }
+.gp-donut-label { font-size:8px; color:#94a3b8; font-weight:900; letter-spacing:0.5px; text-transform:uppercase; margin-top:2px; }
+.gp-types-legend { display:flex; flex-direction:column; gap:2px; flex:1; min-width:0; }
+.gp-leg-head { display:grid; grid-template-columns:8px 1fr 34px 32px; gap:5px; align-items:center;
+  font-size:8px; font-weight:900; letter-spacing:0.4px; color:#94a3b8; text-transform:uppercase; margin-bottom:1px; }
+.gp-leg-head .h-r { text-align:right; }
+.gp-leg-row { display:grid; grid-template-columns:8px 1fr 34px 32px; gap:5px; align-items:center; font-size:10.5px; }
+.gp-leg-dot { width:7px; height:7px; border-radius:2px; flex-shrink:0; }
+.gp-leg-name { color:#475569; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.gp-leg-val { color:#002E56; font-weight:900; font-size:11px; text-align:right; }
+.gp-leg-fp { font-weight:900; font-size:10.5px; text-align:right; color:#A8651A; }
+.gp-leg-fp.zero { color:#94a3b8; }
+.gp-bottom { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:5px; }
+.gp-bottom .ger-metric { grid-template-columns:auto 1fr; }
+
+.pp-wrap { flex:1 1 auto; display:flex; flex-direction:column; min-height:0; }
+.pp-sec { display:flex; flex-direction:column; gap:6px; }
+.pp-sec-head { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:1px; }
+.pp-sec-title { font-size:11px; font-weight:900; letter-spacing:0.9px; text-transform:uppercase; color:#94a3b8; }
+.pp-sec-tag { font-size:10px; font-weight:900; letter-spacing:0.4px; text-transform:uppercase; padding:3px 8px; border-radius:4px; white-space:nowrap; }
+.pp-sec-tag.d90 { color:#A8651A; background:#FBEBD3; }
+.pp-sec-tag.venc { color:#B94A48; background:#FBEAEA; }
+.pp-row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px 12px; }
+.pp-item { display:grid; grid-template-columns:42px 1fr; gap:9px; align-items:center; }
+.pp-num { font-size:24px; font-weight:900; line-height:1; letter-spacing:-0.6px; text-align:right; color:#002E56; }
+.pp-num.crit { color:#B94A48; }
+.pp-num.warn { color:#A8651A; }
+.pp-num.ok { color:#0E5F58; }
+.pp-lbl { font-size:13px; color:#475569; font-weight:700; line-height:1.15; }
+.pp-divider { height:1px; background:#ebe7dd; margin:9px 0; flex:0 0 auto; }
+.ger-box,.executive-alert,.farol-cell { transition:all .2s ease; }
+.ger-box { cursor:pointer; }
+.ger-box:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(0,46,86,0.10); }
+.ger-box.crit:hover { box-shadow:0 8px 20px rgba(185,74,72,0.16); }
+.executive-alert:hover { box-shadow:0 5px 14px rgba(185,74,72,0.16); }
+@keyframes pulseAlert { 0%,100%{box-shadow:0 0 0 0 rgba(185,74,72,.5);} 50%{box-shadow:0 0 0 6px rgba(185,74,72,0);} }
+.alert-icon { animation:pulseAlert 2.4s ease-in-out infinite; }
+</style>
+
+<div class='content'>
+  <div class='executive-alert'>
+    <div class='alert-icon'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z'/><line x1='12' y1='9' x2='12' y2='13'/><line x1='12' y1='17' x2='12.01' y2='17'/></svg></div>
+    <div><div class='alert-title'>DESTAQUES</div>
+      <div class='alert-text'><b>" & PlanVencidos & "</b> planos vencidos &middot; <b>" & GPForaPrazo & "</b> normativos fora do prazo &middot; <b>" & FinDesenq & "</b> planos desenquadrados.</div></div>
+  </div>
+
+  <div class='ger-grid'>
+
+    <!-- 1. Financeiros -->
+    <div class='ger-box crit'>
+      <div class='ger-header-spacer'></div>
+      <div class='ger-hero'><div class='ger-hero-num crit'>" & FinDesenq & "</div><div class='ger-hero-text'>planos desenquadrados</div></div>
+      <div class='farol-strip'>
+        <div class='farol-cell'><div class='farol-cell-name'>Mercado</div><div class='farol'><span class='farol-light'></span><span class='farol-light'></span><span class='farol-light on-green'></span></div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Enquadr.</div><div class='farol'><span class='farol-light on-red'></span><span class='farol-light'></span><span class='farol-light'></span></div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Atuarial</div><div class='farol'><span class='farol-light'></span><span class='farol-light'></span><span class='farol-light on-green'></span></div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Cr&eacute;dito</div><div class='farol'><span class='farol-light'></span><span class='farol-light'></span><span class='farol-light on-green'></span></div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Liquidez</div><div class='farol'><span class='farol-light'></span><span class='farol-light on-orange'></span><span class='farol-light'></span></div></div>
+      </div>
+    </div>
+
+    <!-- 2. Compliance -->
+    <div class='ger-box ok'>
+      <div class='ger-header-spacer'></div>
+      <div class='ger-metrics fill'>
+        <div class='ger-metric'><div class='ger-metric-num neutral'>" & CPDDVenc & "</div><div class='ger-metric-text'>DDs vencidas</div></div>
+        <div class='ger-metric'><div class='ger-metric-num neutral'>" & CPCOAF & "</div><div class='ger-metric-text'>Reportes ao COAF fora do prazo</div></div>
+        <div class='ger-metric'><div class='ger-metric-num neutral'>" & CPReput & "</div><div class='ger-metric-text'>Contratos reputacionais - Alto/Muito Alto</div></div>
+        <div class='ger-metric'><div class='ger-metric-num neutral'>" & CPDONaoDiv & "</div><div class='ger-metric-text'>Publica&ccedil;&otilde;es D.O n&atilde;o divulgadas</div></div>
+      </div>
+    </div>
+
+    <!-- 3. Planos de Acao (toggle FUNCIONAL) -->
+    <div class='ger-box crit'>
+      <input type='radio' name='ci-toggle' id='ci-fonte' class='ci-radio' checked>
+      <input type='radio' name='ci-toggle' id='ci-dir' class='ci-radio'>
+      <div class='ger-header-spacer'></div>
+      <div class='ci-toggle-wrap'><span class='ci-toggle'><label for='ci-fonte' class='ci-toggle-opt tb-fonte'>Fonte</label><label for='ci-dir' class='ci-toggle-opt tb-dir'>Diretoria</label></span></div>
+      <div class='ger-metrics' style='margin-bottom:4px;'>
+        <div class='ger-metric'><div class='ger-metric-num crit'>" & PlanVencidos & "</div><div class='ger-metric-text'>planos vencidos</div></div>
+        <div class='ger-metric'><div class='ger-metric-num warn'>" & PlanAVencer & "</div><div class='ger-metric-text'>a vencer</div></div>
+      </div>
+
+      <div class='ci-view ci-view-fonte'>
+        <div class='ger-breakdown-label'>POR DEMANDANTE</div>
+        <div class='ger-pie-wrap'>
+          <div class='ger-pie-svg-wrap'>
+            <svg class='ger-pie-svg' viewBox='0 0 100 100'>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#f0ece5' stroke-width='18'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#002E56' stroke-width='18' stroke-dasharray='159.73 219.91' stroke-dashoffset='0'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#DE8E28' stroke-width='18' stroke-dasharray='25.46 219.91' stroke-dashoffset='-159.73'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#17847B' stroke-width='18' stroke-dasharray='25.46 219.91' stroke-dashoffset='-185.19'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#94a3b8' stroke-width='18' stroke-dasharray='9.26 219.91' stroke-dashoffset='-210.65'/>
+            </svg>
+            <div class='ger-pie-center'><div class='ger-pie-center-num'>" & PlanTotal & "</div><div class='ger-pie-center-label'>Total</div></div>
+          </div>
+          <div class='ger-pie-legend'>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#002E56;'></span><span class='ger-pie-leg-name'>Controles Internos</span><span class='ger-pie-leg-val'>" & CI_F_CI & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#DE8E28;'></span><span class='ger-pie-leg-name'>Audit. Petrobras</span><span class='ger-pie-leg-val'>" & CI_F_AudPetro & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#17847B;'></span><span class='ger-pie-leg-name'>Audit. Independente</span><span class='ger-pie-leg-val'>" & CI_F_AudInd & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#94a3b8;'></span><span class='ger-pie-leg-name'>Conselho Fiscal</span><span class='ger-pie-leg-val'>" & CI_F_CF & "</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class='ci-view ci-view-dir'>
+        <div class='ger-breakdown-label'>POR DIRETORIA</div>
+        <div class='ger-pie-wrap'>
+          <div class='ger-pie-svg-wrap'>
+            <svg class='ger-pie-svg' viewBox='0 0 100 100'>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#f0ece5' stroke-width='18'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#002E56' stroke-width='18' stroke-dasharray='162.04 219.91' stroke-dashoffset='0'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#2A6BA7' stroke-width='18' stroke-dasharray='20.83 219.91' stroke-dashoffset='-162.04'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#17847B' stroke-width='18' stroke-dasharray='16.20 219.91' stroke-dashoffset='-182.87'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#81B3B0' stroke-width='18' stroke-dasharray='16.20 219.91' stroke-dashoffset='-199.07'/>
+              <circle cx='50' cy='50' r='35' fill='none' stroke='#DE8E28' stroke-width='18' stroke-dasharray='4.63 219.91' stroke-dashoffset='-215.27'/>
+            </svg>
+            <div class='ger-pie-center'><div class='ger-pie-center-num'>" & PlanTotal & "</div><div class='ger-pie-center-label'>Total</div></div>
+          </div>
+          <div class='ger-pie-legend'>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#002E56;'></span><span class='ger-pie-leg-name'>DIFT</span><span class='ger-pie-leg-val'>" & CI_D_DIFT & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#2A6BA7;'></span><span class='ger-pie-leg-name'>PRES</span><span class='ger-pie-leg-val'>" & CI_D_PRES & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#17847B;'></span><span class='ger-pie-leg-name'>DISE</span><span class='ger-pie-leg-val'>" & CI_D_DISE & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#81B3B0;'></span><span class='ger-pie-leg-name'>DINV</span><span class='ger-pie-leg-val'>" & CI_D_DINV & "</span></div>
+            <div class='ger-pie-leg-row'><span class='ger-pie-leg-dot' style='background:#DE8E28;'></span><span class='ger-pie-leg-name'>CD</span><span class='ger-pie-leg-val'>" & CI_D_CD & "</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Estrategicos -->
+    <div class='ger-box crit'>
+      <div class='ger-header-spacer'></div>
+      <div class='farol-grid2'>
+        <div class='farol-cell'><div class='farol-cell-name'>Desequil&iacute;brio Atuarial</div><div class='farol'><span class='farol-light'></span><span class='farol-light'></span><span class='farol-light on-green'></span></div><div class='farol-pct green'>100%</div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Legal, Reg. e Governan&ccedil;a</div><div class='farol'><span class='farol-light'></span><span class='farol-light on-orange'></span><span class='farol-light'></span></div><div class='farol-pct orange'>82%</div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Inefici&ecirc;ncia Operacional</div><div class='farol'><span class='farol-light on-red'></span><span class='farol-light'></span><span class='farol-light'></span></div><div class='farol-pct red'>64%</div></div>
+        <div class='farol-cell'><div class='farol-cell-name'>Cibern&eacute;tico e Tecnologia</div><div class='farol'><span class='farol-light on-red'></span><span class='farol-light'></span><span class='farol-light'></span></div><div class='farol-pct red'>54%</div></div>
+      </div>
+    </div>
+
+    <!-- 5. Normativos -->
+    <div class='ger-box ok'>
+      <div class='ger-header-spacer'></div>
+      <div class='gp-content'>
+        <div class='gp-donut-wrap'>
+          <svg class='gp-donut-svg' viewBox='0 0 100 100'>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#f0ece5' stroke-width='14'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#0E5F58' stroke-width='14' stroke-dasharray='103.16 219.91' stroke-dashoffset='0'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#DE8E28' stroke-width='14' stroke-dasharray='37.78 219.91' stroke-dashoffset='-103.16'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#2A6BA7' stroke-width='14' stroke-dasharray='36.51 219.91' stroke-dashoffset='-140.94'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#94a3b8' stroke-width='14' stroke-dasharray='17.40 219.91' stroke-dashoffset='-177.45'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#81B3B0' stroke-width='14' stroke-dasharray='13.58 219.91' stroke-dashoffset='-194.85'/>
+            <circle cx='50' cy='50' r='35' fill='none' stroke='#6B4A7A' stroke-width='14' stroke-dasharray='11.46 219.91' stroke-dashoffset='-208.43'/>
+          </svg>
+          <div class='gp-donut-center'><div class='gp-donut-num'>" & GPNoPrazo & "%</div><div class='gp-donut-label'>no prazo</div></div>
+        </div>
+        <div class='gp-types-legend'>
+          <div class='gp-leg-head'><span></span><span>Tipo</span><span class='h-r'>Total</span><span class='h-r'>Fora</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#0E5F58;'></span><span class='gp-leg-name'>Instru&ccedil;&atilde;o</span><span class='gp-leg-val'>" & GPTipoInstr & "</span><span class='gp-leg-fp'>" & GPFpInstr & "</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#DE8E28;'></span><span class='gp-leg-name'>Processo</span><span class='gp-leg-val'>" & GPTipoProc & "</span><span class='gp-leg-fp'>" & GPFpProc & "</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#2A6BA7;'></span><span class='gp-leg-name'>Procedimento</span><span class='gp-leg-val'>" & GPTipoProce & "</span><span class='gp-leg-fp zero'>" & GPFpProce & "</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#94a3b8;'></span><span class='gp-leg-name'>Doc. Organiz.</span><span class='gp-leg-val'>" & GPTipoDocOrg & "</span><span class='gp-leg-fp zero'>" & GPFpDocOrg & "</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#81B3B0;'></span><span class='gp-leg-name'>Norma</span><span class='gp-leg-val'>" & GPTipoNorma & "</span><span class='gp-leg-fp'>" & GPFpNorma & "</span></div>
+          <div class='gp-leg-row'><span class='gp-leg-dot' style='background:#6B4A7A;'></span><span class='gp-leg-name'>Pol&iacute;tica</span><span class='gp-leg-val'>" & GPTipoPolit & "</span><span class='gp-leg-fp'>" & GPFpPolit & "</span></div>
+        </div>
+      </div>
+      <div class='gp-bottom'>
+        <div class='ger-metric'><div class='ger-metric-num warn'>" & GPForaPrazo & "</div><div class='ger-metric-text'>fora do prazo</div></div>
+        <div class='ger-metric'><div class='ger-metric-num neutral'>" & GPTotal & "</div><div class='ger-metric-text'>no total</div></div>
+      </div>
+    </div>
+
+    <!-- 6. Privacidade & Seguranca -->
+    <div class='ger-box warn'>
+      <div class='ger-header-spacer'></div>
+      <div class='pp-wrap'>
+        <div class='pp-sec'>
+          <div class='pp-sec-head'><span class='pp-sec-title'>Vulnerabilidades &amp; Incidentes</span><span class='pp-sec-tag d90'>par&acirc;metro: 90 dias</span></div>
+          <div class='pp-row3'>
+            <div class='pp-item'><div class='pp-num warn'>" & PPPentest & "</div><div class='pp-lbl'>Vul. Altas de Pentest abertas</div></div>
+            <div class='pp-item'><div class='pp-num ok'>" & PPMidia & "</div><div class='pp-lbl'>Vul. Cr&iacute;ticas em M&iacute;dia abertas</div></div>
+            <div class='pp-item'><div class='pp-num crit'>" & PPIncidentes & "</div><div class='pp-lbl'>Incidentes (viol. dado pessoal)</div></div>
+          </div>
+        </div>
+        <div class='pp-divider'></div>
+        <div class='pp-sec'>
+          <div class='pp-sec-head'><span class='pp-sec-title'>Planos de a&ccedil;&atilde;o abertos</span><span class='pp-sec-tag venc'>&gt; 90 dias</span></div>
+          <div class='pp-row3'>
+            <div class='pp-item'><div class='pp-num crit'>" & PPPosInc & "</div><div class='pp-lbl'>P&oacute;s-incidente</div></div>
+            <div class='pp-item'><div class='pp-num crit'>" & PPPriv & "</div><div class='pp-lbl'>Privacidade</div></div>
+            <div class='pp-item'><div class='pp-num crit'>" & PPIA & "</div><div class='pp-lbl'>IA vencidos</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+"
